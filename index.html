@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For Krittika ❤️</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; }
+    body { background: linear-gradient(135deg, #ffdde1, #ee9ca7); min-height: 100vh; display: flex; align-items: center; justify-content: center; }
+    .page { display: none; text-align: center; padding: 40px; max-width: 800px; background: rgba(255,255,255,0.9); border-radius: 20px; box-shadow: 0 20px 40px rgba(0,0,0,0.2); }
+    .page.active { display: block; }
+    h1 { font-size: 2.5rem; margin-bottom: 20px; color: #b11226; }
+    p { font-size: 1.2rem; margin-bottom: 30px; color: #333; }
+    button { padding: 14px 30px; margin: 10px; border: none; border-radius: 30px; font-size: 1rem; cursor: pointer; background: #b11226; color: #fff; }
+    button.secondary { background: #777; }
+    button:hover { opacity: 0.9; }
+    .emojis { font-size: 2.5rem; margin-top: 20px; }
+  </style>
+</head>
+<body>
+
+  <!-- Page 1 -->
+  <div class="page active" id="page1">
+    <h1>Krittika ❤️</h1>
+    <p>There is something I’ve wanted to ask you…<br>Can I?</p>
+    <button onclick="showPage('page2')">Yes</button>
+  </div>
+
+  <!-- Page 2 -->
+  <div class="page" id="page2">
+    <p>I know we have been dating for almost six years,<br>but I still want to make sure you love me the same way you loved me before.<br><br>Can I proceed to my question?</p>
+    <button onclick="showPage('page3')">Yes</button>
+    <button class="secondary" onclick="noPage2()">No</button>
+  </div>
+
+  <!-- Page 2 No Loop -->
+  <div class="page" id="page2no">
+    <p>Pleaseeee 🥺<br>Just let me ask…</p>
+    <button onclick="showPage('page3')">Yes</button>
+    <button class="secondary" onclick="repeatNoPage2()">No</button>
+  </div>
+
+  <!-- Page 3 -->
+  <div class="page" id="page3">
+    <p>Krittika, I’m asking this year — and even if the answer is yes,<br>I’ll always ask you the same question every year and make sure you say yes.<br><br><strong>Will you be my Valentine?</strong></p>
+    <button onclick="showPage('hurray')">Yes</button>
+    <button class="secondary" onclick="noValentine()">No</button>
+  </div>
+
+  <!-- Please Page -->
+  <div class="page" id="please">
+    <h1>Pleaseeeee 🥺❤️</h1>
+    <button onclick="showPage('hurray')">Yes</button>
+    <button class="secondary" onclick="repeatPlease()">No</button>
+  </div>
+
+  <!-- Forced Page -->
+  <div class="page" id="forced">
+    <h1>You don’t have a choice 😌</h1>
+    <p>You’re already my Valentine 💖</p>
+    <button onclick="showPage('hurray')">Okay</button>
+  </div>
+
+  <!-- Hurray Page -->
+  <div class="page" id="hurray">
+    <h1>HURRAYYYY!!! 🎉❤️</h1>
+    <p>You are my Valentine 💕<br>I love you sooo much 😘</p>
+    <div class="emojis">💖💘💞🥰✨</div>
+  </div>
+
+  <script>
+    let noCount2 = 0;
+    let noCount3 = 0;
+
+    function showPage(id) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+    }
+
+    function noPage2() {
+      noCount2++;
+      showPage('page2no');
+    }
+
+    function repeatNoPage2() {
+      noCount2++;
+      if (noCount2 >= 3) {
+        showPage('page3');
+      } else {
+        showPage('page2no');
+      }
+    }
+
+    function noValentine() {
+      noCount3++;
+      showPage('please');
+    }
+
+    function repeatPlease() {
+      noCount3++;
+      if (noCount3 >= 4) {
+        showPage('forced');
+      } else {
+        showPage('please');
+      }
+    }
+  </script>
+
+</body>
+</html>
